@@ -1,0 +1,23 @@
+# Use this as the PythonAnywhere /var/www/<username>_pythonanywhere_com_wsgi.py contents.
+import os
+import sys
+
+# Replace YOUR_USERNAME and, if needed, the project folder name.
+project_home = '/home/YOUR_USERNAME/BarberBook'
+if project_home not in sys.path:
+    sys.path.insert(0, project_home)
+
+# Set environment variables before Django starts.
+os.environ['DJANGO_DEBUG'] = 'False'
+os.environ['DJANGO_SECRET_KEY'] = 'replace-with-the-same-long-random-secret'
+os.environ['DJANGO_ALLOWED_HOSTS'] = 'YOUR_USERNAME.pythonanywhere.com'
+os.environ['DJANGO_CSRF_TRUSTED_ORIGINS'] = 'https://YOUR_USERNAME.pythonanywhere.com'
+os.environ['DJANGO_HTTPS'] = 'True'
+os.environ['DJANGO_DB_PATH'] = '/home/YOUR_USERNAME/BarberBook/db.sqlite3'
+os.environ['DJANGO_STATIC_ROOT'] = '/home/YOUR_USERNAME/BarberBook/staticfiles'
+os.environ['DJANGO_MEDIA_ROOT'] = '/home/YOUR_USERNAME/BarberBook/media'
+os.environ['DJANGO_SETTINGS_MODULE'] = 'barberbook.settings'
+
+from django.core.wsgi import get_wsgi_application
+
+application = get_wsgi_application()

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Biz haqimizda — BarberBook{% endblock %}
+{% block content %}
+<header class="page-heading"><div class="container"><span class="eyebrow">Biz kimmiz?</span><h1>Uslub va qulaylik bir joyda</h1><p>BarberBook mijozlarni o‘z ishining ustasi bo‘lgan sartaroshlar bilan bog‘laydi.</p></div></header>
+<section class="container section-space">
+  <div class="row g-4 align-items-stretch">
+    <div class="col-lg-7"><article class="card h-100 p-4 p-md-5"><span class="eyebrow">BarberBook haqida</span><h2 class="section-title mb-3">Yaxshi xizmatni topish oson bo‘lishi kerak.</h2><p class="text-muted">BarberBook — mijozlar bilan sartaroshlarni qulay va tez bog‘lovchi onlayn navbat platformasi. Biz mutaxassislarni topish, ularning xizmat va narxlarini ko‘rish hamda mos vaqtni band qilish jarayonini sodda qilamiz.</p><p class="text-muted mb-0">Sartaroshning ish vaqtini ko‘ring, bo‘sh joyni tanlang va navbatingizni shaxsiy kabinetingizdan kuzatib boring.</p><a class="btn btn-gold align-self-start mt-4" href="{% url 'barbers' %}">Sartaroshlarni ko‘rish <span aria-hidden="true">→</span></a></article></div>
+    <div class="col-lg-5"><article class="card about-highlight h-100 p-4 p-md-5"><span class="eyebrow">Bizning tamoyil</span><h2 class="mt-3">Sizning vaqtingiz qadrlidir.</h2><p>Aniq ma’lumot, qulay bron va ishonchli mutaxassislar — har bir tashrif oldidan kerak bo‘ladigan hamma narsa.</p><div class="mt-auto pt-3"><div class="text-gold fw-bold">BarberBook</div><small>Sizga mos mahorat. Sizga mos vaqt.</small></div></article></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Sartaroshlar — BarberBook{% endblock %}
+{% block content %}
+<header class="page-heading"><div class="container"><span class="eyebrow">Mahoratli ustalar</span><h1>Sartaroshlar</h1><p>Profil, mijozlar bahosi va manzil bilan tanishib, o‘zingizga mos mutaxassisni toping.</p></div></header>
+<section class="container section-space">
+  <div class="row g-4">
+    {% for barber in barbers %}
+    <div class="col-sm-6 col-lg-4">
+      <article class="card barber-card h-100 text-center">
+        <div class="barber-avatar-wrap">{% if barber.barber_profile.profile_image %}<img class="avatar" src="{{ barber.barber_profile.profile_image.url }}" alt="{{ barber.get_full_name|default:barber.username }}">{% else %}<div class="avatar avatar-placeholder">{{ barber.first_name|default:barber.username|slice:":1"|upper }}</div>{% endif %}</div>
+        <h3>{{ barber.get_full_name|default:barber.username }}</h3><div class="barber-handle">@{{ barber.username }}</div>
+        <div class="rating-line">{% if barber.rating %}★ {{ barber.rating|floatformat:1 }} <span class="text-muted fw-normal">/ 5</span>{% else %}☆ Hali baholanmagan{% endif %}</div>
+        <p class="barber-address">{% if barber.barber_profile.address %}{{ barber.barber_profile.address }}{% elif barber.barber_profile.shop_name %}{{ barber.barber_profile.shop_name }}{% else %}Manzil ko‘rsatilmagan{% endif %}</p>
+        <a class="btn btn-gold w-100 mt-auto" href="{% url 'barber_profile' barber.username %}">Profilni ko‘rish <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    {% empty %}
+    <div class="col-12"><div class="empty-state"><div class="empty-state-icon">✂</div><h3>Hozircha sartaroshlar topilmadi</h3><p>Keyinroq yana tekshirib ko‘ring.</p></div></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

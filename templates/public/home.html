@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block title %}BarberBook — o‘zingizga mos sartaroshni toping{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">Sifat. Uslub. Ishonch.</span>
+      <h1>Uslubingizni professionallarga ishoning</h1>
+      <p>O‘zingizga mos sartaroshni toping va qulay vaqtda onlayn navbat oling.</p>
+      <div class="hero-actions">
+        <a href="{% url 'search_barber' %}" class="btn btn-gold btn-lg">Sartarosh topish <span aria-hidden="true">→</span></a>
+        <a href="{% url 'about' %}" class="hero-secondary">BarberBook haqida <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-note">Shahringizdagi mahoratli sartaroshlar bir joyda</div>
+    </div>
+  </div>
+</section>
+<div class="container feature-strip">
+  <div class="feature-strip-inner">
+    <div class="feature-item"><span class="feature-icon" aria-hidden="true">✦</span><div><strong>Ishonchli mutaxassislar</strong><span>Profil va mijozlar baholari</span></div></div>
+    <div class="feature-item"><span class="feature-icon" aria-hidden="true">◷</span><div><strong>Qulay vaqtda navbat</strong><span>Bo‘sh vaqtni onlayn tanlang</span></div></div>
+    <div class="feature-item"><span class="feature-icon" aria-hidden="true">✓</span><div><strong>Oddiy va tez</strong><span>Bir necha qadamda bron qiling</span></div></div>
+  </div>
+</div>
+
+<section class="container section-space">
+  <div class="section-heading">
+    <div><span class="eyebrow">Siz uchun tanlangan</span><h2>Mashhur sartaroshlar</h2><p>Mahorati va xizmatlari bilan ajralib turadigan mutaxassislar bilan tanishing.</p></div>
+    <a class="btn btn-outline-dark" href="{% url 'barbers' %}">Barcha sartaroshlar <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="row g-4">
+    {% for barber in barbers %}
+    <div class="col-sm-6 col-lg-4">
+      <article class="card barber-card h-100 text-center">
+        <div class="barber-avatar-wrap">
+          {% if barber.barber_profile.profile_image %}<img class="avatar" src="{{ barber.barber_profile.profile_image.url }}" alt="{{ barber.get_full_name|default:barber.username }}">
+          {% else %}<div class="avatar avatar-placeholder">{{ barber.first_name|default:barber.username|slice:":1"|upper }}</div>{% endif %}
+        </div>
+        <h3>{{ barber.get_full_name|default:barber.username }}</h3>
+        <div class="barber-handle">@{{ barber.username }}</div>
+        <div class="rating-line">{% if barber.rating %}★ {{ barber.rating|floatformat:1 }} <span class="text-muted fw-normal">/ 5</span>{% else %}☆ Hali baholanmagan{% endif %}</div>
+        <div class="barber-address">{% if barber.barber_profile.address %}{{ barber.barber_profile.address }}{% else %}Manzil ko‘rsatilmagan{% endif %}</div>
+        <a class="btn btn-outline-dark w-100 mt-auto" href="{% url 'barber_profile' barber.username %}">Profilni ko‘rish</a>
+      </article>
+    </div>
+    {% empty %}
+    <div class="col-12"><div class="empty-state"><div class="empty-state-icon">✂</div><h3>Hozircha sartaroshlar mavjud emas</h3><p>Yangi mutaxassislar qo‘shilganda ular shu yerda ko‘rinadi.</p></div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="services-section">
+  <div class="container section-space">
+    <div class="section-heading">
+      <div><span class="eyebrow">O‘z uslubingizni toping</span><h2>Xizmatlar va narxlar</h2><p>Hamkor sartaroshlar taklif etadigan xizmatlarni ko‘rib chiqing.</p></div>
+      <a href="{% url 'barbers' %}" class="btn btn-outline-dark">Mutaxassislarni ko‘rish</a>
+    </div>
+    <div class="row g-4">
+      {% for service in services %}
+      <div class="col-sm-6 col-lg-3"><article class="card service-card">
+        <span class="eyebrow">BarberBook xizmati</span><h3 class="mt-3">{{ service.name }}</h3>
+        <p>{{ service.description|default:'Uslubingizga mos, professional parvarish.'|truncatechars:90 }}</p>
+        <div class="mt-auto"><div class="service-price">{{ service.price|floatformat:0 }} so‘m</div><div class="service-duration">{{ service.duration }} daqiqa · {{ service.barber.get_full_name|default:service.barber.username }}</div></div>
+      </article></div>
+      {% empty %}
+      <div class="col-12"><div class="empty-state"><div class="empty-state-icon">✦</div><h3>Xizmatlar tez orada shu yerda</h3><p>Hozircha faol xizmatlar ro‘yxatga olinmagan.</p></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="container section-space">
+  <div class="section-heading"><div><span class="eyebrow">Oson boshlang</span><h2>BarberBook qanday ishlaydi?</h2><p>Yaxshi ko‘rinishga erishish uchun atigi uch qadam.</p></div></div>
+  <div class="row g-4">
+    <div class="col-md-4"><article class="card step-card"><span class="step-number">01 / TOPING</span><h3>O‘zingizga mos sartaroshni tanlang</h3><p>Mutaxassislar profili, manzili va mijozlar baholarini solishtiring.</p></article></div>
+    <div class="col-md-4"><article class="card step-card"><span class="step-number">02 / TANLANG</span><h3>Xizmat va qulay vaqtni belgilang</h3><p>Xizmat narxini ko‘ring va bo‘sh vaqtlar orasidan o‘zingizga mosini tanlang.</p></article></div>
+    <div class="col-md-4"><article class="card step-card"><span class="step-number">03 / BAND QILING</span><h3>Navbatingizni tasdiqlang</h3><p>Navbat tafsilotlarini shaxsiy kabinetingizdan kuzatib boring.</p></article></div>
+  </div>
+</section>
+
+<section class="services-section">
+  <div class="container section-space">
+    <div class="section-heading"><div><span class="eyebrow">Haqiqiy taassurotlar</span><h2>Mijozlar fikri</h2><p>BarberBook orqali xizmat olgan mijozlar ulashgan fikrlar.</p></div></div>
+    <div class="row g-4">
+      {% for review in reviews %}
+      <div class="col-md-4"><article class="card review-card"><div class="review-stars">★ {{ review.rating }} / 5</div><blockquote>“{{ review.comment|truncatechars:180 }}”</blockquote><div class="review-author">{{ review.customer.get_full_name|default:review.customer.username }}<small>{{ review.barber.get_full_name|default:review.barber.username }} xizmatidan</small></div></article></div>
+      {% empty %}
+      <div class="col-12"><div class="empty-state"><div class="empty-state-icon">★</div><h3>Mijozlar fikri tez orada shu yerda</h3><p>BarberBook orqali navbat olgan mijozlarning izohlari shu bo‘limda ko‘rinadi.</p></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="container section-space">
+  <div class="cta-banner">
+    <span class="eyebrow">Keyingi qadamingiz</span>
+    <h2>Yangi ko‘rinishingizga bugunoq vaqt ajrating.</h2>
+    <p>O‘zingizga mos mutaxassisni toping va qulay navbatni band qiling.</p>
+    <a href="{% url 'search_barber' %}" class="btn btn-gold mt-2">Sartarosh topish <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endblock %}

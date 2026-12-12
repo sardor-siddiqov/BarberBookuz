@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Navbat olish{% endblock %}
+{% block content %}<div class="container py-5"><div class="card p-4">
+<h1>Navbat olish</h1>
+{% if barber %}
+<p class="lead">Sartarosh: <strong>{{ barber.first_name }} {{ barber.last_name }} (@{{ barber.username }})</strong></p>
+<form method="get" class="row g-3 mb-4"><input type="hidden" name="barber" value="{{ barber.username }}">
+<div class="col-md-5"><label class="form-label">Xizmat</label><select class="form-select" name="service" required>{% for service in services %}<option value="{{ service.id }}" {% if selected_service.id == service.id %}selected{% endif %}>{{ service.name }} — {{ service.price }} so‘m ({{ service.duration }} daqiqa)</option>{% endfor %}</select></div>
+<div class="col-md-5"><label class="form-label">Sana</label><input class="form-control" type="date" name="date" value="{{ selected_date }}" required></div><div class="col-md-2 d-flex align-items-end"><button class="btn btn-gold w-100">Davom etish</button></div></form>
+{% if selected_service and selected_date %}
+<form method="post">{% csrf_token %}<input type="hidden" name="barber" value="{{ barber.username }}"><input type="hidden" name="service" value="{{ selected_service.id }}"><input type="hidden" name="date" value="{{ selected_date }}">
+<h3>Bo‘sh vaqtlar</h3><div class="d-flex flex-wrap gap-2 mt-3">{% for slot in slots %}<label class="btn btn-outline-dark"><input class="d-none" type="radio" name="time" value="{{ slot }}" required> {{ slot }}</label>{% empty %}<p class="text-muted">Bu kunda bo‘sh vaqt yo‘q.</p>{% endfor %}</div>
+{% if slots %}<button class="btn btn-gold mt-4">Navbatni tasdiqlash</button>{% endif %}</form>{% endif %}
+{% else %}<p>Sartarosh tanlanmagan. Avval sartarosh profilini oching.</p><a class="btn btn-gold" href="{% url 'search_barber' %}">Sartarosh qidirish</a>{% endif %}
+</div></div>{% endblock %}

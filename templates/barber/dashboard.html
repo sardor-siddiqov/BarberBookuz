@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Sartarosh paneli — BarberBook{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div><span class="eyebrow">Sartarosh paneli</span><h1 class="mt-1 mb-0">Salom, {{ user.first_name|default:user.username }}!</h1></div>
+    <a class="btn btn-gold" href="{% url 'barber:appointments' %}">Navbatlarni boshqarish <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="row g-3 mb-4">
+    {% for label,value in stats.items %}<div class="col-6 col-xl"><div class="card stat-card h-100"><small>{% if label == 'today' %}Bugungi mijozlar{% elif label == 'pending' %}Kutilayotgan{% elif label == 'confirmed' %}Tasdiqlangan{% elif label == 'completed' %}Bajarilgan{% else %}Bekor qilingan{% endif %}</small><h3>{{ value }}</h3></div></div>{% endfor %}
+  </div>
+  <div class="card p-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"><h3 class="mb-0">Yaqin navbatlar</h3><a href="{% url 'barber:appointments' %}">Barchasini ko‘rish →</a></div>
+    <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Mijoz</th><th>Xizmat</th><th>Sana va vaqt</th><th>Holat</th></tr></thead><tbody>
+      {% for appointment in appointments %}<tr><td><a href="{% url 'barber:appointment_detail' appointment.pk %}">{{ appointment.customer.get_full_name|default:appointment.customer.username }}</a></td><td>{{ appointment.service.name }}</td><td>{{ appointment.appointment_date }} · {{ appointment.start_time|time:'H:i' }}</td><td><span class="status-pill status-{{ appointment.status }}">{{ appointment.get_status_display }}</span></td></tr>
+      {% empty %}<tr><td colspan="4"><div class="empty-state my-2"><div class="empty-state-icon">◷</div><h3>Hozircha navbatlar yo‘q</h3><p>Yangi bronlar shu yerda ko‘rinadi.</p></div></td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+</div>
+{% endblock %}

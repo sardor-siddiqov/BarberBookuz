@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Navbat tafsiloti{% endblock %}
+{% block content %}<div class="container py-5"><div class="card p-4"><h1>Navbat tafsiloti</h1>
+<dl class="row mt-4"><dt class="col-sm-3">Sartarosh</dt><dd class="col-sm-9">{{ appointment.barber.get_full_name }}</dd><dt class="col-sm-3">Xizmat</dt><dd class="col-sm-9">{{ appointment.service.name }}</dd><dt class="col-sm-3">Sana</dt><dd class="col-sm-9">{{ appointment.appointment_date }}</dd><dt class="col-sm-3">Vaqt</dt><dd class="col-sm-9">{{ appointment.start_time|time:'H:i' }}–{{ appointment.end_time|time:'H:i' }}</dd><dt class="col-sm-3">Holat</dt><dd class="col-sm-9">{{ appointment.get_status_display }}</dd></dl>
+{% if appointment.status == 'completed' %}{% if review %}<div class="alert alert-light">Baho: {{ review.rating }}/5<br>{{ review.comment }}</div>{% else %}<h4>Izoh va baho qoldirish</h4><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-gold">Saqlash</button></form>{% endif %}{% endif %}
+</div></div>{% endblock %}

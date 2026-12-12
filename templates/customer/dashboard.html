@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Mijoz paneli — BarberBook{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div><span class="eyebrow">Mijoz paneli</span><h1 class="mt-1 mb-0">Salom, {{ user.first_name|default:user.username }}!</h1></div>
+    <a class="btn btn-gold" href="{% url 'search_barber' %}">Yangi navbat olish <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="row g-3 mb-4">
+    <div class="col-sm-4"><div class="card stat-card h-100"><small>Jami navbatlar</small><h3>{{ stats.total }}</h3></div></div>
+    <div class="col-sm-4"><div class="card stat-card h-100"><small>Kutilayotgan va tasdiqlangan</small><h3>{{ stats.upcoming }}</h3></div></div>
+    <div class="col-sm-4"><div class="card stat-card h-100"><small>Bajarilgan navbatlar</small><h3>{{ stats.completed }}</h3></div></div>
+  </div>
+  <div class="card p-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"><h3 class="mb-0">So‘nggi navbatlar</h3><a href="{% url 'customer:appointments' %}">Barchasini ko‘rish →</a></div>
+    <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Sartarosh</th><th>Xizmat</th><th>Sana va vaqt</th><th>Holat</th></tr></thead><tbody>
+      {% for appointment in appointments %}<tr><td><a href="{% url 'customer:appointment_detail' appointment.pk %}">{{ appointment.barber.get_full_name|default:appointment.barber.username }}</a></td><td>{{ appointment.service.name }}</td><td>{{ appointment.appointment_date }} · {{ appointment.start_time|time:'H:i' }}</td><td><span class="status-pill status-{{ appointment.status }}">{{ appointment.get_status_display }}</span></td></tr>
+      {% empty %}<tr><td colspan="4"><div class="empty-state my-2"><div class="empty-state-icon">◷</div><h3>Hozircha navbat yo‘q</h3><p>Sizga mos sartaroshni topib, birinchi navbatingizni band qiling.</p></div></td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+</div>
+{% endblock %}

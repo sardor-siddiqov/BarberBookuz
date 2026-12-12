@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ barber.get_full_name|default:barber.username }} — BarberBook{% endblock %}
+{% block content %}
+<section class="container section-space">
+  <article class="card profile-hero mb-4">
+    <div class="row align-items-center g-4">
+      <div class="col-md-3 text-center">
+        {% if barber.barber_profile.profile_image %}<img class="avatar profile-avatar" src="{{ barber.barber_profile.profile_image.url }}" alt="{{ barber.get_full_name|default:barber.username }}">{% else %}<div class="avatar avatar-placeholder profile-avatar mx-auto">{{ barber.first_name|default:barber.username|slice:":1"|upper }}</div>{% endif %}
+      </div>
+      <div class="col-md-9">
+        <span class="eyebrow">BarberBook mutaxassisi</span>
+        <h1 class="mt-2 mb-1">{{ barber.get_full_name|default:barber.username }}</h1><p class="text-muted">@{{ barber.username }}</p>
+        {% if rating %}<span class="rating-badge">★ {{ rating|floatformat:1 }} / 5</span>{% else %}<span class="rating-badge">☆ Hali baholanmagan</span>{% endif %}
+        <div class="row g-3 mt-2">
+          <div class="col-sm-6"><small class="text-muted d-block">Sartaroshxona</small><strong>{{ barber.barber_profile.shop_name|default:'Ko‘rsatilmagan' }}</strong></div>
+          <div class="col-sm-6"><small class="text-muted d-block">Manzil</small><strong>{{ barber.barber_profile.address|default:'Ko‘rsatilmagan' }}</strong></div>
+          <div class="col-sm-6"><small class="text-muted d-block">Telefon</small><strong>{{ barber.barber_profile.phone|default:barber.phone }}</strong></div>
+        </div>
+        {% if barber.barber_profile.description %}<p class="mt-3 mb-0">{{ barber.barber_profile.description }}</p>{% endif %}
+      </div>
+    </div>
+  </article>
+  <div class="row g-4">
+    <div class="col-lg-8"><div class="card p-4 p-md-5"><div class="section-heading mb-3"><div><span class="eyebrow">Takliflar</span><h2 class="section-title">Xizmatlar</h2></div></div>
+      {% for service in services %}
+      <div class="d-flex flex-column flex-sm-row justify-content-between gap-3 border-bottom py-3">
+        <div><strong>{{ service.name }}</strong><br><small class="text-muted">{{ service.description|default:'Professional xizmat' }}</small></div>
+        <div class="text-sm-end"><strong class="text-gold">{{ service.price|floatformat:0 }} so‘m</strong><br><small class="text-muted">{{ service.duration }} daqiqa</small>{% if user.is_authenticated and user.role == 'customer' %}<br><a class="btn btn-gold btn-sm mt-2" href="{% url 'customer:book' %}?barber={{ barber.username }}&service={{ service.id }}">Navbat olish</a>{% elif not user.is_authenticated %}<br><a class="btn btn-gold btn-sm mt-2" href="{% url 'login' %}">Kirish va navbat olish</a>{% endif %}</div>
+      </div>
+      {% empty %}<div class="empty-state mt-3"><div class="empty-state-icon">✦</div><h3>Faol xizmatlar mavjud emas</h3><p>Sartarosh hozircha xizmatlarini e’lon qilmagan.</p></div>{% endfor %}
+    </div></div>
+    <div class="col-lg-4"><div class="card p-4 p-md-5"><span class="eyebrow">Mijozlar fikri</span><h2 class="section-title mb-3">Izohlar</h2>
+      {% for review in reviews %}<div class="border-bottom py-3"><div class="rating-line">★ {{ review.rating }} / 5</div><p class="my-2">{{ review.comment|default:'Izoh qoldirilmagan.' }}</p><small class="text-muted">{{ review.customer.get_full_name|default:review.customer.username }}</small></div>{% empty %}<p class="text-muted mb-0">Hali izohlar yo‘q.</p>{% endfor %}
+    </div></div>
+  </div>
+</section>
+{% endblock %}

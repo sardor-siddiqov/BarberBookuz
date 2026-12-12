@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Navbatlarim — BarberBook{% endblock %}
+{% block content %}
+<div class="container appointments-page">
+  <header class="appointments-header">
+    <div>
+      <span class="eyebrow">Mijoz kabineti</span>
+      <h1>Navbatlarim</h1>
+      <p>Band qilgan xizmatlaringiz va tashriflaringiz holatini shu yerdan kuzating.</p>
+    </div>
+    <a class="btn btn-gold" href="{% url 'search_barber' %}">Yangi navbat olish <span aria-hidden="true">→</span></a>
+  </header>
+
+  <nav class="appointment-filters" aria-label="Navbatlarni holat bo‘yicha filtrlash">
+    <a class="appointment-filter {% if not request.GET.status %}active{% endif %}" href="{% url 'customer:appointments' %}">Barchasi</a>
+    <a class="appointment-filter {% if request.GET.status == 'pending' %}active{% endif %}" href="{% url 'customer:appointments' %}?status=pending">Kutilmoqda</a>
+    <a class="appointment-filter {% if request.GET.status == 'confirmed' %}active{% endif %}" href="{% url 'customer:appointments' %}?status=confirmed">Tasdiqlangan</a>
+    <a class="appointment-filter {% if request.GET.status == 'completed' %}active{% endif %}" href="{% url 'customer:appointments' %}?status=completed">Bajarilgan</a>
+    <a class="appointment-filter {% if request.GET.status == 'cancelled' %}active{% endif %}" href="{% url 'customer:appointments' %}?status=cancelled">Bekor qilingan</a>
+    <a class="appointment-filter {% if request.GET.status == 'rejected' %}active{% endif %}" href="{% url 'customer:appointments' %}?status=rejected">Rad etilgan</a>
+  </nav>
+
+  <div class="card appointment-table-card">
+    <div class="table-responsive">
+      <table class="table align-middle appointments-table">
+        <thead><tr><th>Sartarosh</th><th>Xizmat</th><th>Sana va vaqt</th><th>Holat</th><th class="text-end">Amallar</th></tr></thead>
+        <tbody>
+          {% for appointment in appointments %}
+          <tr>
+            <td>
+              <div class="appointment-person">
+                <span class="appointment-initial" aria-hidden="true">{{ appointment.barber.first_name|default:appointment.barber.username|slice:":1"|upper }}</span>
+                <div><strong>{{ appointment.barber.get_full_name|default:appointment.barber.username }}</strong><small>@{{ appointment.barber.username }}</small></div>
+              </div>
+            </td>
+            <td><span class="appointment-service">{{ appointment.service.name }}</span></td>
+            <td><div class="appointment-date">{{ appointment.appointment_date }}</div><span class="appointment-time">{{ appointment.start_time|time:'H:i' }}</span></td>
+            <td><span class="status-pill status-{{ appointment.status }}">{{ appointment.get_status_display }}</span></td>
+            <td>
+              <div class="appointment-actions">
+                <a class="btn btn-sm btn-outline-dark" href="{% url 'customer:appointment_detail' appointment.pk %}">Tafsilotlar</a>
+                {% if appointment.status != 'completed' and appointment.status != 'cancelled' %}
+                <form method="post" action="{% url 'customer:appointment_cancel' appointment.pk %}">{% csrf_token %}<button class="btn btn-sm btn-cancel" type="submit">Bekor qilish</button></form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td class="appointments-empty-cell" colspan="5"><div class="empty-state appointments-empty"><div class="empty-state-icon">◷</div><h3>{% if request.GET.status %}Bu holatda navbatlar topilmadi{% else %}Hozircha navbatlaringiz yo‘q{% endif %}</h3><p>Sizga mos sartaroshni topib, qulay vaqtda navbat band qiling.</p><a class="btn btn-gold mt-3" href="{% url 'search_barber' %}">Sartarosh topish</a></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
